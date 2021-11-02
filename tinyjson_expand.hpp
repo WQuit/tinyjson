@@ -1,3 +1,12 @@
+/*
+ * @Author: wq<779508400@qq.com>
+ * @Date: 2021-11-02 17:15:00
+ * @LastEditTime: 2021-11-02 17:35:09
+ * @LastEditors: Please set LastEditors
+ * @Description: In User Settings Edit
+ * @FilePath: /tinyjson/tinyjson_expand.hpp
+ */
+
 #include <iostream>
 #include <string>
 #include <vector>
@@ -40,7 +49,7 @@ public:
 					{
 						item_string += object[i];
 					}
-					else if (object[i] == ','  || ( object[i] == '"'&& object[i+1] == ']'))
+					else if (object[i] == ','  || ( object[i] == '"' && object[i+1] == ']'))
 					{
 						item.push_back(item_string);
 						item_string = "";

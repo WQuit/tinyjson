@@ -201,16 +201,27 @@ namespace tiny {
 		return true;
 	}
 
+	char LastValidChar(std::string json,int index)
+	{
+		for (int i = index - 1; i >= 0; --i) {
+			if (isspace(json[i])) continue;
+			char tmp = json[i];
+			return tmp;
+		}
+		return '\0';
+	}
+
 	// 解析为 key-value 调用一次解析一个层次
 	inline bool ParseJson::ParseObj(std::string json) {
-		auto LastValidChar = [&](int index)->char{
-			for (int i = index-1; i >= 0; --i){
-				if (isspace(json[i])) continue;
-				char tmp = json[i];
-				return tmp;
-			}
-			return '\0';
-		};
+		// auto LastValidChar = [&](int index)->char{
+		// 	for (int i = index-1; i >= 0; --i){
+		// 		if (isspace(json[i])) continue;
+		// 		char tmp = json[i];
+		// 		return tmp;
+		// 	}
+		// 	return '\0';
+		// };
+
 
 		json = Trims(json, '{', '}');
 		size_t i = 0;
@@ -229,7 +240,7 @@ namespace tiny {
 			else if (nextc == '\"') {
 				tokens = FetchStrStr(json, i, offset);
 			}
-			else if (isdigit(nextc) && LastValidChar(i) == ':')
+			else if (isdigit(nextc) && LastValidChar(json, i) == ':')
 			{
 				tokens = FetchNumStr(json, i, offset);
 			}
@@ -374,7 +385,16 @@ namespace tiny {
 
 		template<typename R>
 		R Get(std::string key, R defVal) {
-			auto itr = std::find(KeyVal_.begin(), KeyVal_.end(), key);
+			// auto itr = std::find(KeyVal_.begin(), KeyVal_.end(), key);
+			auto itr = KeyVal_.begin();
+			int i = 0;
+			for (itr; itr != KeyVal_.end(); itr++)
+			{
+				if (key == (*itr) && !(i % 2))
+					break;
+				i++;
+			}
+
 			if (itr == KeyVal_.end()) {
 				return defVal;
 			}

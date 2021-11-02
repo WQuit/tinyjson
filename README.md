@@ -114,3 +114,6 @@ output :
 - windows vs2010 及以后版本， linux 编译需要编译选项： -std=c++0x
 - 更多例子见 tinyjson_test.h 
 
+## Other
+Fix: C++03 complier error:LAMBA delete
+Fix: read error for Vector type

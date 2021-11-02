@@ -1,11 +1,18 @@
-/*
- * @Author: wq<779508400@qq.com>
- * @Date: 2021-11-02 17:15:00
- * @LastEditTime: 2021-11-02 17:35:09
- * @LastEditors: Please set LastEditors
- * @Description: In User Settings Edit
- * @FilePath: /tinyjson/tinyjson_expand.hpp
+/*** 
+ * @Author: wq
+ * @Date: 2021-11-03 00:14:15
+ * @LastEditTime: 2021-11-03 00:14:17
+ * @LastEditors: wq
+ * @Description: 
+ * @FilePath: /tinyjson/tinyjson_ex.hpp
+ * @CSDN： https://blog.csdn.net/u011218356 
+ * @Git:  https://github.com/WQuit 
+ * @Email:  779508400@qq.com  
+ * @    星河灿烂，你是人间烟火
  */
+
+#ifndef _TINY_JSON_EXPAND_H_
+#define _TINY_JSON_EXPAND_H_
 
 #include <iostream>
 #include <string>
@@ -70,3 +77,5 @@ void get_value(tiny::TinyJson j, std::string key, R &value)
 {
 	Json::get_value(j, key, value);
 }
+
+#endif
